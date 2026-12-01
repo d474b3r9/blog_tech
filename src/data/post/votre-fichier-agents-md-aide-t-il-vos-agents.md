@@ -6,7 +6,7 @@ updateDate: 2026-11-23T05:50:35Z
 draft: false
 image: ~/assets/images/votre-fichier-agents-md-aide-t-il-vos-agents/agents-md.png
 imageAlt: 'Sur fond bleu nuit, un fantôme jaune en pixels entre deux crochets accompagne le titre « Le fantôme de ma config » et le badge [CAVEMAN].'
-category: Data
+category: IA
 tags: [agents, data-engineering, context-engineering]
 author: Jonathan Cattelain
 ---

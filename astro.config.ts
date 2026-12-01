@@ -40,6 +40,8 @@ for (const file of fs.existsSync(POST_DIR) ? fs.readdirSync(POST_DIR) : []) {
 
 export default defineConfig({
   output: 'static',
+  devToolbar: { enabled: false },
+  redirects: { '/bienvenue/': '/about/' },
 
   // Les pages sont servies en `dossier/index.html`, donc à l'URL `/dossier/` : toutes les URL émises
   // (canonical, sitemap, RSS, liens) se terminent par un slash. Aligné sur `site.trailingSlash` de config.yaml.

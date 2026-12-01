@@ -1,0 +1,333 @@
+<div
+  id="propositions-vignettes"
+  class="viz-carousel"
+  aria-label="Propositions de mise en page des couvertures d’articles"
+  data-previous-label="Précédent"
+  data-next-label="Suivant"
+>
+  <section
+    class="prop prop-equilibre"
+    data-variant="Équilibre"
+    aria-label="Une image réduite pour la une, des vignettes moyennes pour les autres articles"
+  >
+    <style>
+      #propositions-vignettes .prop {
+        color: #f2f5fa;
+        font-family: Manrope, Arial, sans-serif;
+      }
+      #propositions-vignettes .prop-shell {
+        display: grid;
+        gap: 2rem;
+        max-width: 980px;
+        margin: auto;
+        padding: 1.25rem;
+        background: #080f1e;
+      }
+      #propositions-vignettes .prop-feature {
+        display: grid;
+        grid-template-columns: 0.42fr 0.58fr;
+        min-height: 210px;
+        overflow: hidden;
+        border: 1px solid #25344a;
+        border-radius: 8px;
+        background: #0d1728;
+      }
+      #propositions-vignettes .prop-art {
+        position: relative;
+        display: grid;
+        min-height: 170px;
+        place-items: center;
+        overflow: hidden;
+        color: #080f1e;
+        background: linear-gradient(145deg, #10243a, #163f65 62%, #0f243b);
+      }
+      #propositions-vignettes .prop-art::before {
+        position: absolute;
+        width: 76%;
+        aspect-ratio: 1.8;
+        border: 2px dashed #83c4ff;
+        border-radius: 50%;
+        content: '';
+        transform: rotate(-16deg);
+      }
+      #propositions-vignettes .prop-art::after {
+        position: absolute;
+        width: 2.7rem;
+        height: 2.7rem;
+        border-radius: 8px;
+        background: #23e6c8;
+        content: 'Ⅱ';
+        font-size: 1.4rem;
+        font-weight: 500;
+        line-height: 2.7rem;
+        text-align: center;
+        transform: rotate(45deg);
+      }
+      #propositions-vignettes .prop-art span {
+        z-index: 1;
+        padding: 0.35rem 0.5rem;
+        border-radius: 4px;
+        background: #0d1728;
+        color: #83f5e4;
+        font-size: 0.75rem;
+      }
+      #propositions-vignettes .prop-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 1.4rem 1.6rem;
+      }
+      #propositions-vignettes .prop-meta {
+        color: #23e6c8;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      #propositions-vignettes h2,
+      #propositions-vignettes h3,
+      #propositions-vignettes p {
+        margin: 0;
+      }
+      #propositions-vignettes h2 {
+        font-size: 1.45rem;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+      #propositions-vignettes h3 {
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.25;
+      }
+      #propositions-vignettes p {
+        color: #a7b3c7;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      #propositions-vignettes .prop-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      #propositions-vignettes .prop-card {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        align-items: center;
+        gap: 1rem;
+        min-height: 130px;
+        padding: 1rem;
+        border: 1px solid #25344a;
+        border-radius: 8px;
+        background: #0d1728;
+      }
+      #propositions-vignettes .prop-thumb {
+        position: relative;
+        display: grid;
+        width: 96px;
+        height: 72px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 5px;
+        color: #e8f4ff;
+        background: linear-gradient(135deg, #e68137, #122b48 72%);
+        font-size: 0.7rem;
+      }
+      #propositions-vignettes .prop-thumb::after {
+        position: absolute;
+        right: -8px;
+        bottom: -16px;
+        width: 54px;
+        height: 54px;
+        border: 8px solid #23e6c8;
+        border-radius: 50%;
+        content: '';
+        opacity: 0.75;
+      }
+      #propositions-vignettes .prop-thumb.blue {
+        background: linear-gradient(135deg, #163e67, #23e6c8);
+      }
+      #propositions-vignettes .prop-card-copy {
+        display: grid;
+        gap: 0.4rem;
+      }
+      #propositions-vignettes .prop-tag {
+        color: #83f5e4;
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+      }
+      #propositions-vignettes .prop-card p {
+        font-size: 0.8rem;
+      }
+      @media (max-width: 620px) {
+        #propositions-vignettes .prop-feature {
+          grid-template-columns: 1fr;
+        }
+        #propositions-vignettes .prop-art {
+          min-height: 130px;
+        }
+        #propositions-vignettes .prop-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <div class="prop-shell">
+      <article class="prop-feature">
+        <div class="prop-art"><span>VISUEL DE LA UNE</span></div>
+        <div class="prop-copy">
+          <span class="prop-meta">À la une · 30 nov. 2026</span>
+          <h2>J’ai arrêté l’agent pendant son plan. La skill existait déjà.</h2>
+          <p>L’image reste présente, mais le texte reprend la place principale.</p>
+        </div>
+      </article>
+      <div class="prop-cards">
+        <article class="prop-card">
+          <div class="prop-thumb">IMAGE 96 × 72</div>
+          <div class="prop-card-copy">
+            <span class="prop-tag">IA · 25 NOV.</span>
+            <h3>Certification CCAR-F : les cinq domaines expliqués avec un remboursement</h3>
+            <p>Une vignette assez grande pour identifier la couverture.</p>
+          </div>
+        </article>
+        <article class="prop-card">
+          <div class="prop-thumb blue">IMAGE 96 × 72</div>
+          <div class="prop-card-copy">
+            <span class="prop-tag">DATA · 23 NOV.</span>
+            <h3>Votre fichier AGENTS.md aide-t-il vos agents ?</h3>
+            <p>Les articles secondaires gardent une vraie présence visuelle.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section
+    class="prop prop-bandeau"
+    data-variant="Bandeau"
+    aria-label="Une image réduite pour la une, des couvertures panoramiques pour les articles secondaires"
+    hidden
+  >
+    <style>
+      #propositions-vignettes .prop-bandeau .prop-feature {
+        grid-template-columns: 0.36fr 0.64fr;
+      }
+      #propositions-vignettes .prop-bandeau .prop-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #propositions-vignettes .prop-bandeau .prop-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+        padding: 0 0 1rem;
+        overflow: hidden;
+      }
+      #propositions-vignettes .prop-bandeau .prop-thumb {
+        width: 100%;
+        height: 98px;
+        flex: none;
+        border-radius: 0;
+      }
+      #propositions-vignettes .prop-bandeau .prop-card-copy {
+        padding: 0 1rem;
+      }
+      @media (max-width: 620px) {
+        #propositions-vignettes .prop-bandeau .prop-feature {
+          grid-template-columns: 1fr;
+        }
+        #propositions-vignettes .prop-bandeau .prop-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <div class="prop-shell">
+      <article class="prop-feature">
+        <div class="prop-art"><span>VISUEL DE LA UNE</span></div>
+        <div class="prop-copy">
+          <span class="prop-meta">À la une · 30 nov. 2026</span>
+          <h2>J’ai arrêté l’agent pendant son plan. La skill existait déjà.</h2>
+          <p>La couverture principale est ramenée à un tiers de la largeur.</p>
+        </div>
+      </article>
+      <div class="prop-cards">
+        <article class="prop-card">
+          <div class="prop-thumb">COUVERTURE CCAR-F</div>
+          <div class="prop-card-copy">
+            <span class="prop-tag">IA · 25 NOV.</span>
+            <h3>Certification CCAR-F : les cinq domaines expliqués avec un remboursement</h3>
+            <p>La vignette devient une bandeau, avant le texte.</p>
+          </div>
+        </article>
+        <article class="prop-card">
+          <div class="prop-thumb blue">COUVERTURE AGENTS.MD</div>
+          <div class="prop-card-copy">
+            <span class="prop-tag">DATA · 23 NOV.</span>
+            <h3>Votre fichier AGENTS.md aide-t-il vos agents ?</h3>
+            <p>Une présence forte et régulière sur chaque carte.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section
+    class="prop prop-editorial"
+    data-variant="Éditoriale"
+    aria-label="Une une sans grande image et des cartes secondaires avec une vignette latérale"
+    hidden
+  >
+    <style>
+      #propositions-vignettes .prop-editorial .prop-feature {
+        grid-template-columns: 0.28fr 0.72fr;
+      }
+      #propositions-vignettes .prop-editorial .prop-art {
+        min-height: 150px;
+      }
+      #propositions-vignettes .prop-editorial .prop-cards {
+        grid-template-columns: 1fr;
+      }
+      #propositions-vignettes .prop-editorial .prop-card {
+        grid-template-columns: 132px minmax(0, 1fr);
+        min-height: 108px;
+      }
+      #propositions-vignettes .prop-editorial .prop-thumb {
+        width: 132px;
+        height: 82px;
+      }
+      @media (max-width: 620px) {
+        #propositions-vignettes .prop-editorial .prop-feature {
+          grid-template-columns: 1fr;
+        }
+        #propositions-vignettes .prop-editorial .prop-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <div class="prop-shell">
+      <article class="prop-feature">
+        <div class="prop-art"><span>VISUEL RÉDUIT</span></div>
+        <div class="prop-copy">
+          <span class="prop-meta">À la une · 30 nov. 2026</span>
+          <h2>J’ai arrêté l’agent pendant son plan. La skill existait déjà.</h2>
+          <p>La une devient plus éditoriale : une image d’accompagnement, un titre dominant.</p>
+        </div>
+      </article>
+      <div class="prop-cards">
+        <article class="prop-card">
+          <div class="prop-thumb">COUVERTURE CCAR-F</div>
+          <div class="prop-card-copy">
+            <span class="prop-tag">IA · 25 NOV.</span>
+            <h3>Certification CCAR-F : les cinq domaines expliqués avec un remboursement</h3>
+            <p>La vignette latérale gagne en surface sans écraser le titre.</p>
+          </div>
+        </article>
+        <article class="prop-card">
+          <div class="prop-thumb blue">COUVERTURE AGENTS.MD</div>
+          <div class="prop-card-copy">
+            <span class="prop-tag">DATA · 23 NOV.</span>
+            <h3>Votre fichier AGENTS.md aide-t-il vos agents ?</h3>
+            <p>Une liste éditoriale dense, avec des images à taille constante.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>

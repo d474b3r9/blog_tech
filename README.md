@@ -6,6 +6,8 @@ Blog statique basé sur [AstroWind](https://github.com/onwidget/astrowind) (Astr
 
 Jonathan prépare et relit les articles dans le dépôt privé `d474b3r9/blog_tech_private`, qui constitue la source de vérité. Les aperçus locaux servent à la relecture avant publication.
 
+Les brouillons et autres contenus éditoriaux sont aussi conservés dans `C:\Users\ticta\Documents\John\10-Databrust\03-Contenus`.
+
 Le workflow `.github/workflows/sync-public.yml` synchronise le contenu depuis `main` vers le dépôt public `d474b3r9/blog_tech`, après les contrôles qualité. Il copie les articles dont `draft` n’est pas `true` et dont le jour de publication est arrivé, selon l’heure de Paris, avec leurs images. Il exclut les brouillons, les articles futurs et les fichiers réservés au dépôt privé.
 
 Cette synchronisation tourne lors d’un push sur `main`, selon une planification quotidienne ou sur déclenchement manuel depuis `main`. Le push dans `blog_tech` déclenche ensuite `.github/workflows/deploy.yml`, qui déploie le site sur GitHub Pages à l’adresse <https://datastart.fr>.

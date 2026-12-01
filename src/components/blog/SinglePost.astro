@@ -27,17 +27,15 @@ const [parentPost] = post.annexOf ? await findPostsBySlugs([post.annexOf]) : [];
   <article>
     <header class="intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
       <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-2 px-4 sm:px-6 sm:items-center">
-        <p>
-          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-          <time datetime={post.publishDate.toISOString()} class="inline-block"
-            >{getFormattedDate(post.publishDate)}</time
-          >
+        <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="inline-flex items-center gap-1">
+            <Icon name="tabler:clock" class="w-4 h-4 dark:text-gray-400" />
+            <time datetime={post.publishDate.toISOString()}>{getFormattedDate(post.publishDate)}</time>
+          </span>
           {
             post.updateDate && post.updateDate.getTime() !== post.publishDate.getTime() && (
               <>
-                {' '}
-                ·{' '}
-                <span class="inline-block">
+                <span class="inline-flex items-center">
                   Mis à jour le{' '}
                   <time datetime={post.updateDate.toISOString()}>{getFormattedDate(post.updateDate)}</time>
                 </span>
@@ -47,27 +45,17 @@ const [parentPost] = post.annexOf ? await findPostsBySlugs([post.annexOf]) : [];
           {
             post.author && (
               <>
-                {' '}
-                · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-                <span class="inline-block">{post.author}</span>
-              </>
-            )
-          }
-          {
-            post.category && (
-              <>
-                {' '}
-                ·{' '}
-                <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
-                  {post.category.title}
-                </a>
+                <span class="inline-flex items-center gap-1">
+                  <Icon name="tabler:user" class="w-4 h-4 dark:text-gray-400" />
+                  <span>{post.author}</span>
+                </span>
               </>
             )
           }
           {
             post.readingTime && (
               <>
-                &nbsp;· <span>{post.readingTime}</span> min de lecture
+                <span>{post.readingTime} min de lecture</span>
               </>
             )
           }
@@ -117,7 +105,7 @@ const [parentPost] = post.annexOf ? await findPostsBySlugs([post.annexOf]) : [];
       }
     </header>
     <div
-      class="mx-auto px-6 sm:px-6 max-w-3xl post-prose prose dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tight prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-8 prose-headings:scroll-mt-[80px] prose-li:my-0"
+      class="mx-auto px-6 sm:px-6 max-w-3xl post-prose prose dark:prose-invert dark:prose-headings:text-white prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tight prose-headings:font-bold prose-a:text-primary dark:prose-a:text-primary prose-img:rounded-md prose-img:shadow-lg mt-8 prose-headings:scroll-mt-[80px] prose-li:my-0"
     >
       <slot />
     </div>
@@ -140,10 +128,32 @@ const [parentPost] = post.annexOf ? await findPostsBySlugs([post.annexOf]) : [];
 <style is:global>
   .prose.post-prose {
     --post-serif: var(--font-newsreader), Newsreader, Georgia, serif;
+    --tw-prose-body: #f2f5fa;
+    --tw-prose-invert-body: #f2f5fa;
+    --tw-prose-headings: #f2f5fa;
+    --tw-prose-invert-headings: #f2f5fa;
+    --tw-prose-bold: #f2f5fa;
+    --tw-prose-invert-bold: #f2f5fa;
+    --tw-prose-quotes: #f2f5fa;
+    --tw-prose-invert-quotes: #f2f5fa;
+    --tw-prose-bullets: #a7b3c7;
+    --tw-prose-invert-bullets: #a7b3c7;
     max-width: 42rem;
+    color: #f2f5fa;
     font-family: var(--post-serif);
     font-size: 1.1875rem;
     line-height: 1.7;
+  }
+  .prose.post-prose :is(p, li, blockquote, dt, dd) {
+    color: #f2f5fa;
+  }
+  .prose.post-prose code:not(:where(pre *)) {
+    color: #f2f5fa !important;
+    -webkit-text-fill-color: #f2f5fa;
+    background-color: #19283b !important;
+    border: 1px solid #25344a;
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.375rem;
   }
   .prose.post-prose :is(h1, h2, h3, h4) {
     font-family: var(--post-serif);

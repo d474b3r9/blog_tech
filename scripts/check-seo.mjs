@@ -56,6 +56,27 @@ export function checkSeo(dir, expectedPaths = []) {
   for (const [url, html] of pages) {
     if (url === `${SITE}/404.html`) continue;
     const path = new URL(url).pathname;
+    const redirectLink = html.match(/<a\s+href="([^"]+)"[^>]*>Redirecting from/i)?.[1];
+    if (/Redirecting to:/i.test(html) && redirectLink) {
+      const target = new URL(redirectLink, SITE).href;
+      const canonical = tags(html, 'link').filter((l) => l.rel?.toLowerCase() === 'canonical');
+      assert.ok(!sitemap.has(url), `Redirection présente dans le sitemap : ${url}`);
+      assert.equal(canonical.length, 1, `Une seule canonical requise pour la redirection : ${url}`);
+      assert.equal(canonical[0].href, target, `Canonical incorrecte pour la redirection : ${url}`);
+      assert.ok(pages.has(target), `Destination de redirection absente du build : ${target}`);
+      assert.ok(sitemap.has(target), `Destination de redirection absente du sitemap : ${target}`);
+      assert.ok(
+        tags(html, 'meta').some((m) => m['http-equiv']?.toLowerCase() === 'refresh'),
+        `Redirection statique sans meta refresh : ${url}`
+      );
+      assert.ok(
+        tags(html, 'meta').some(
+          (m) => m.name?.toLowerCase() === 'robots' && m.content?.toLowerCase().includes('noindex')
+        ),
+        `Redirection statique sans noindex : ${url}`
+      );
+      continue;
+    }
     const excluded = path.startsWith('/tag/');
     const meta = tags(html, 'meta');
     const directives = meta

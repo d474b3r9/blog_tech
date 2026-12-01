@@ -5,7 +5,7 @@ excerpt: 'Comment notre équipe data est passée des premières reviews IA au d�
 draft: false
 image: ~/assets/images/de-jira-a-la-pull-request-mes-agents-ia-au-travail/article-cover.png
 imageAlt: 'Mes agents au travail : des cartes de tâches et de code convergent vers un symbole de fusion ambré qu’une main ajuste, sur fond bleu nuit.'
-category: Data
+category: IA
 tags:
   - ai-data-engineering
   - agents

@@ -9,7 +9,7 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <HeroText title="À propos" />
-  <div class="prose prose-lg dark:prose-invert mx-auto max-w-3xl px-4 sm:px-6 pb-16">
+  <div class="about-copy prose prose-lg dark:prose-invert mx-auto max-w-3xl px-4 sm:px-6 pb-16">
     <p>
       Je m’appelle Jonathan Cattelain. Depuis plus de quinze ans, je construis des plateformes data, de l’ingestion à
       l’exploitation des données. Aujourd’hui, je prolonge ce travail avec l’AI engineering : préparer les données et
@@ -26,6 +26,11 @@ const metadata = {
       à explorer.
     </p>
     <p>
+      J’ai aussi publié des articles sur SFEIR. Retrouvez-les sur ma <a href="https://www.sfeir.dev/author/jonathan/"
+        >page auteur SFEIR</a
+      >.
+    </p>
+    <p>
       Mes projets personnels me servent aussi de terrain d’expérimentation. Avec Open Coach, j’explore comment un agent
       peut utiliser des données, suivre des règles et agir sur une application. Le running fournit les problèmes ;
       l’ingénierie occupe une bonne partie de mes soirées.
@@ -38,3 +43,19 @@ const metadata = {
     </p>
   </div>
 </Layout>
+
+<style>
+  :global(.dark) .about-copy {
+    color: #d5deeb;
+  }
+  :global(.dark) .about-copy :global(a) {
+    color: #23e6c8;
+    text-decoration: underline;
+    text-decoration-color: rgba(35, 230, 200, 0.55);
+    text-underline-offset: 0.2em;
+  }
+  :global(.dark) .about-copy :global(a:hover),
+  :global(.dark) .about-copy :global(a:focus-visible) {
+    color: #75f3df;
+  }
+</style>

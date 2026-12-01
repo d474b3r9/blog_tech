@@ -5,7 +5,7 @@ excerpt: 'Écrire les consignes des agents IA : choisir le contexte, relier les 
 draft: false
 image: ~/assets/images/des-yaml-engineers-aux-md-engineers/md-engineers-cover.png
 imageAlt: 'Deux fichiers YAML et Markdown illustrent la configuration de l’infrastructure et les consignes aux agents, avec un contrôle des actions et un examen du résultat.'
-category: Data
+category: IA
 tags:
   - ai-data-engineering
   - agents

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="960" viewBox="0 0 760 960" role="img" aria-labelledby="title desc">
+  <title id="title">Du plan à la correction de la consigne</title>
+  <desc id="desc">Quatre étapes montrent l’incident. Le plan prévoit de refaire le connecteur. Je m’arrête avant le code. L’agent trouve la description mal interprétée dans AGENTS.md. Il la corrige, puis je relis le changement avant de reprendre.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#25344A" stroke-opacity=".34" stroke-width="1" />
+    </pattern>
+    <style>
+      .sans { font-family: Manrope, Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="760" height="960" rx="12" fill="#080F1E" />
+  <rect x="20" y="20" width="720" height="920" rx="8" fill="#0B1220" stroke="#25344A" />
+  <rect x="21" y="21" width="718" height="918" rx="7" fill="url(#grid)" />
+
+  <g class="mono" font-size="12" letter-spacing="1.2">
+    <text x="52" y="60" fill="#23E6C8">REVUE DE PLAN / RETOUR D’EXPÉRIENCE</text>
+  </g>
+  <line x1="52" y1="82" x2="708" y2="82" stroke="#25344A" />
+  <text x="52" y="130" class="sans" fill="#F2F5FA" font-size="28" font-weight="750">Je corrige la consigne avant le code</text>
+
+  <line x1="91" y1="214" x2="91" y2="785" stroke="#40536D" stroke-width="2" />
+  <line x1="91" y1="214" x2="91" y2="405" stroke="#23E6C8" stroke-width="2" />
+
+  <g class="sans">
+    <rect x="52" y="174" width="656" height="148" rx="5" fill="#0D1728" stroke="#40536D" />
+    <circle cx="91" cy="214" r="17" fill="#0B1220" stroke="#23E6C8" stroke-width="2" />
+    <text x="91" y="219" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#83F5E4">01</text>
+    <text x="132" y="218" class="mono" font-size="12" letter-spacing="1" fill="#A7B3C7">LE PLAN</text>
+    <text x="132" y="260" fill="#F2F5FA" font-size="24" font-weight="750">Refaire le connecteur</text>
+    <text x="132" y="295" fill="#A7B3C7" font-size="20">L’agent propose une nouvelle implémentation.</text>
+
+    <rect x="52" y="366" width="656" height="148" rx="5" fill="#0D1728" stroke="#23E6C8" />
+    <circle cx="91" cy="406" r="17" fill="#103237" stroke="#23E6C8" stroke-width="2" />
+    <text x="91" y="411" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#83F5E4">02</text>
+    <text x="132" y="410" class="mono" font-size="12" letter-spacing="1" fill="#83F5E4">MA REVUE</text>
+    <text x="132" y="452" fill="#F2F5FA" font-size="24" font-weight="750">Je m’arrête avant le code</text>
+    <text x="132" y="487" fill="#A7B3C7" font-size="20">La skill d’ajout de datasource existe déjà.</text>
+
+    <rect x="52" y="558" width="656" height="148" rx="5" fill="#0D1728" stroke="#40536D" />
+    <circle cx="91" cy="598" r="17" fill="#0B1220" stroke="#40536D" stroke-width="2" />
+    <text x="91" y="603" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#A7B3C7">03</text>
+    <text x="132" y="602" class="mono" font-size="12" letter-spacing="1" fill="#A7B3C7">L’ENQUÊTE</text>
+    <text x="132" y="644" fill="#F2F5FA" font-size="24" font-weight="750">L’agent explique son choix</text>
+    <text x="132" y="679" fill="#A7B3C7" font-size="20">Il avait mal interprété la description dans AGENTS.md.</text>
+
+    <rect x="52" y="750" width="656" height="148" rx="5" fill="#0D1728" stroke="#40536D" />
+    <circle cx="91" cy="790" r="17" fill="#0B1220" stroke="#40536D" stroke-width="2" />
+    <text x="91" y="795" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#A7B3C7">04</text>
+    <text x="132" y="794" class="mono" font-size="12" letter-spacing="1" fill="#A7B3C7">LA CORRECTION</text>
+    <text x="132" y="836" fill="#F2F5FA" font-size="24" font-weight="750">La description est corrigée</text>
+    <text x="132" y="871" fill="#A7B3C7" font-size="20">Je relis la consigne avant de reprendre.</text>
+  </g>
+
+  <text x="52" y="920" class="mono" font-size="11" letter-spacing="1" fill="#A7B3C7">LE PLAN REND LE CHOIX VISIBLE ASSEZ TÔT</text>
+  <circle cx="708" cy="916" r="4" fill="#23E6C8" />
+</svg>
