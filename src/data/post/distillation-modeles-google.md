@@ -7,7 +7,7 @@ tags:
   - intelligence artificielle
   - modèles de langage
 draft: false
-image: ~/assets/images/distillation-modeles-google/couverture-databurst.png
+image: ~/assets/images/distillation-modeles-google/couverture-distillation.png
 imageAlt: 'Un modèle professeur transmet des exemples à un modèle élève plus petit, dont les réponses doivent être évaluées.'
 author: Jonathan Cattelain
 ---
@@ -30,7 +30,7 @@ Cette technique porte un nom : la distillation des connaissances. Google l’uti
 
 Imaginez que vous souhaitiez extraire le nom du fournisseur, la date et le montant d’une facture. Vous présentez des documents à un modèle professeur et récupérez ses réponses structurées. Ces exemples servent ensuite à entraîner un modèle élève. Une fois l’entraînement terminé, vous évaluez l’élève sur d’autres factures dont les réponses ont été vérifiées.
 
-![Le professeur génère des exemples pour entraîner un élève. Ses réponses sont comparées à des références sur des données séparées.](~/assets/images/distillation-modeles-google/01-parcours-databurst.png)
+![Le professeur génère des exemples pour entraîner un élève. Ses réponses sont comparées à des références sur des données séparées.](~/assets/images/distillation-modeles-google/01-parcours-distillation.png)
 
 _du professeur à l’évaluation de l’élève_
 

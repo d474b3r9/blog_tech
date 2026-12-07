@@ -2,7 +2,7 @@
 
 Source visuelle vérifiée sur la page d’accueil `http://127.0.0.1:4173/` le 30 novembre 2026.
 
-Pour chaque schéma d’article DataStart, partir du gabarit `src/assets/images/databurst-diagram-template.svg`, puis adapter sa composition au raisonnement de l’article. Ne pas réutiliser les anciennes couleurs bleu roi et ambre.
+Pour chaque schéma d’article DataStart, partir du gabarit `src/assets/images/modele-schema.svg`, puis adapter sa composition au raisonnement de l’article. Ne pas réutiliser les anciennes couleurs bleu roi et ambre.
 
 ## Langage visuel
 
@@ -26,4 +26,4 @@ Pour chaque schéma d’article DataStart, partir du gabarit `src/assets/images/
 
 ## Mise à jour du gabarit
 
-Le fichier `src/assets/images/databurst-diagram-template.svg` fournit le panneau, le motif de grille, le titre et les styles typographiques. Remplacer les textes `{{...}}`, puis remplacer le bloc de contenu marqué `DIAGRAM CONTENT` par les formes et relations nécessaires. Garder les styles partagés.
+Le fichier `src/assets/images/modele-schema.svg` fournit le panneau, le motif de grille, le titre et les styles typographiques. Remplacer les textes `{{...}}`, puis remplacer le bloc de contenu marqué `DIAGRAM CONTENT` par les formes et relations nécessaires. Garder les styles partagés.
