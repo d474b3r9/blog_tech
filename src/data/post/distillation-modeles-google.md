@@ -7,8 +7,8 @@ tags:
   - intelligence artificielle
   - modèles de langage
 draft: false
-image: ~/assets/images/distillation-modeles-google/couverture.png
-imageAlt: 'Un grand bloc professeur transmet des exemples à un bloc élève plus petit. La qualité des réponses doit être évaluée.'
+image: ~/assets/images/distillation-modeles-google/couverture-databurst.png
+imageAlt: 'Un modèle professeur transmet des exemples à un modèle élève plus petit, dont les réponses doivent être évaluées.'
 author: Jonathan Cattelain
 ---
 
@@ -30,7 +30,7 @@ Cette technique porte un nom : la distillation des connaissances. Google l’uti
 
 Imaginez que vous souhaitiez extraire le nom du fournisseur, la date et le montant d’une facture. Vous présentez des documents à un modèle professeur et récupérez ses réponses structurées. Ces exemples servent ensuite à entraîner un modèle élève. Une fois l’entraînement terminé, vous évaluez l’élève sur d’autres factures dont les réponses ont été vérifiées.
 
-![Le professeur génère des exemples pour entraîner un élève. Ses réponses sont comparées à des références sur des données séparées.](~/assets/images/distillation-modeles-google/parcours-distillation.png)
+![Le professeur génère des exemples pour entraîner un élève. Ses réponses sont comparées à des références sur des données séparées.](~/assets/images/distillation-modeles-google/01-parcours-databurst.png)
 
 _du professeur à l’évaluation de l’élève_
 
@@ -39,6 +39,10 @@ Le modèle élève ne reçoit pas une copie des poids du professeur dans ce scé
 Dans la méthode décrite par [Hinton, Vinyals et Dean en 2015](https://arxiv.org/abs/1503.02531), l’élève apprend aussi à partir des probabilités attribuées par le professeur aux différentes réponses possibles. Ces probabilités fournissent plus d’information qu’une seule étiquette. Cette famille de techniques existait déjà sous d’autres formes : les auteurs citent des travaux antérieurs sur la compression de modèles.
 
 Pour les modèles de langage, plusieurs signaux sont possibles : les probabilités des tokens, les réponses générées ou des traces de raisonnement. Leur disponibilité dépend du modèle et du service. La [documentation Google Cloud pour les modèles ouverts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/open-model-tuning) décrit un flux où le professeur génère les réponses à partir de prompts, puis où ces réponses servent à ajuster l’élève.
+
+![Trois signaux possibles du professeur : probabilités, réponses générées et traces de raisonnement. Leur disponibilité dépend du modèle et du service.](~/assets/images/distillation-modeles-google/02-signaux-distillation.png)
+
+_les signaux utilisables pour entraîner un élève_
 
 ## Ce que la distillation peut apporter
 
@@ -75,6 +79,10 @@ Ces exemples illustrent une démarche. Ils ne décrivent pas des déploiements n
 ## Le coût se calcule sur tout le cycle
 
 Avant d’entraîner un élève, comparez au moins deux solutions : utiliser le professeur directement et utiliser l’élève après entraînement. Ajoutez le coût de préparation et de contrôle des données, les appels au professeur, l’entraînement, l’hébergement, la maintenance et les interventions humaines. Divisez ensuite ce coût par le nombre de tâches réellement traitées sur la période choisie.
+
+![Coût du professeur : appels et contrôles. Coût de l’élève : données, professeur, entraînement, hébergement, contrôles et maintenance. Comparer les deux sur la même période et à qualité attendue égale.](~/assets/images/distillation-modeles-google/03-cout-complet.png)
+
+_les coûts à comparer sur une même période_
 
 Le volume compte. Un investissement initial peut être difficile à amortir sur une tâche peu fréquente. À l’inverse, une tâche stable et répétée offre davantage d’occasions de répartir ce coût. Les prix et les performances doivent venir de vos propres mesures.
 
