@@ -109,8 +109,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
 };
 
 /**
- * Un article planifié sort à la première construction du jour prévu (heure de Paris).
- * Le déploiement quotidien tourne vers 4h, voir .github/workflows/deploy.yml.
+ * Un article planifié sort à la première construction après sa date et son heure.
  * En développement, tout reste visible pour pouvoir prévisualiser.
  * Logique partagée avec scripts/sync-public.mjs : voir publication.mjs.
  */

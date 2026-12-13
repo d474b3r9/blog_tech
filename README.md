@@ -8,9 +8,9 @@ Jonathan prépare et relit les articles dans le dépôt privé `d474b3r9/blog_te
 
 Les brouillons et autres contenus éditoriaux sont aussi conservés dans `C:\Users\ticta\Documents\John\10-Databrust\03-Contenus`.
 
-Le workflow `.github/workflows/sync-public.yml` synchronise le contenu depuis `main` vers le dépôt public `d474b3r9/blog_tech`, après les contrôles qualité. Il copie les articles dont `draft` n’est pas `true` et dont le jour de publication est arrivé, selon l’heure de Paris, avec leurs images. Il exclut les brouillons, les articles futurs et les fichiers réservés au dépôt privé.
+Le workflow `.github/workflows/sync-public.yml` synchronise le contenu depuis `main` vers le dépôt public `d474b3r9/blog_tech`, après les contrôles qualité. Il copie les articles dont `draft` n’est pas `true` et dont la date et l’heure de publication sont arrivées, avec leurs images. Il exclut les brouillons, les articles futurs et les fichiers réservés au dépôt privé.
 
-Cette synchronisation tourne lors d’un push sur `main`, selon une planification quotidienne ou sur déclenchement manuel depuis `main`. Le push dans `blog_tech` déclenche ensuite `.github/workflows/deploy.yml`, qui déploie le site sur GitHub Pages à l’adresse <https://datastart.fr>.
+Cette synchronisation tourne lors d’un push sur `main`, chaque heure ou sur déclenchement manuel depuis `main`. GitHub Actions et le déploiement peuvent démarrer en retard : l’heure indique le début du créneau de publication, sans garantir une mise en ligne à la minute. Le push dans `blog_tech` déclenche ensuite `.github/workflows/deploy.yml`, qui déploie le site sur GitHub Pages à l’adresse <https://datastart.fr>. Le dépôt public relance aussi son déploiement toutes les quatre heures pour rattraper un échec. Après déploiement, le workflow vérifie les articles en ligne, leur canonical, les directives robots et leur présence dans le sitemap. Une erreur laisse le workflow en échec ; les notifications dépendent des réglages GitHub du compte.
 
 Faire les modifications dans `blog_tech_private` pour que les synchronisations suivantes les conservent.
 

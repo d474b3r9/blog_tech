@@ -1,9 +1,7 @@
 // Logique de publication partagée entre le site (Astro) et les scripts Node.
 // JavaScript pur (seule dépendance : js-yaml) : aucun besoin de compilation.
 //
-// Règle : `publishDate` porte l'heure exacte du post LinkedIn. Le site, lui, ne regarde que le
-// jour : un déploiement quotidien à 4h (heure de Paris) fait sortir l'article le jour prévu, donc
-// plusieurs heures avant le post.
+// La date de publication indique l'instant à partir duquel l'article peut être publié.
 
 import yaml from 'js-yaml';
 
@@ -82,16 +80,16 @@ export const readFrontmatterFlags = (markdownText) => {
 
 /**
  * Un article est publié quand il n'est pas un brouillon et que sa date est arrivée.
- * - mode 'day' (défaut) : le jour à Paris de publishDate est arrivé (publication à la première
+ * - mode 'day' : le jour à Paris de publishDate est arrivé (publication à la première
  *   construction du jour prévu) ;
- * - mode 'instant' : publishDate <= now, comparaison d'instants.
+ * - mode 'instant' (défaut) : publishDate <= now, comparaison d'instants.
  * Sans publishDate, l'article est considéré comme publié ; une date illisible ne l'est pas.
  * @param {{ draft?: boolean, publishDate?: string | Date | undefined }} flags
  * @param {Date} [now]
  * @param {{ mode?: 'day' | 'instant' }} [options]
  * @returns {boolean}
  */
-export const isPublishedFlags = ({ draft, publishDate }, now = new Date(), { mode = 'day' } = {}) => {
+export const isPublishedFlags = ({ draft, publishDate }, now = new Date(), { mode = 'instant' } = {}) => {
   if (draft) return false;
   if (publishDate === undefined || publishDate === '') return true;
   const date = new Date(publishDate);
